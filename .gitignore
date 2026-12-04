@@ -166,6 +166,9 @@ conda-meta/
 .spyderproject
 .spyproject
 
+__pycache__/
+*.py[cod]
+
 # Rope project settings
 .ropeproject
 

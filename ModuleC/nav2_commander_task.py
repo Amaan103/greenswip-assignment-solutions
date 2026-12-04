@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 
+import math
 import rclpy
 from std_msgs.msg import Bool
 from geometry_msgs.msg import PoseStamped
 from nav2_simple_commander.robot_navigator import BasicNavigator, TaskResult
 
 
-def make_waypoint(x: float, y: float) -> PoseStamped:
-    """Create a waypoint in the map coordinate frame."""
+def make_waypoint(x: float, y: float, yaw: float) -> PoseStamped:
+    """Create a waypoint in the map coordinate frame with explicit heading."""
     pose = PoseStamped()
     pose.header.frame_id = "map"
     pose.pose.position.x = x
     pose.pose.position.y = y
     pose.pose.position.z = 0.0
-    pose.pose.orientation.w = 1.0
+    pose.pose.orientation.z = math.sin(yaw / 2.0)
+    pose.pose.orientation.w = math.cos(yaw / 2.0)
     return pose
 
 
@@ -35,17 +37,18 @@ def main():
 
     # Attach the subscription to BasicNavigator so its task loop
     # processes the callback while navigation is running.
-    pause_subscription = navigator.create_subscription(
+    navigator.create_subscription(
         Bool,
         "/pause_nav",
         pause_callback,
         10,
     )
 
+    # Smooth 3-waypoint mission spaced >= 2.0 m apart to respect the 1.2 m Ackermann turning radius.
     waypoints = [
-        make_waypoint(1.0, 0.0),
-        make_waypoint(2.0, 0.0),
-        make_waypoint(2.0, 1.0),
+        make_waypoint(2.0, 0.0, 0.0),
+        make_waypoint(4.0, 2.0, math.pi / 2.0),
+        make_waypoint(2.0, 4.0, math.pi),
     ]
 
     navigator.get_logger().info(
@@ -55,6 +58,7 @@ def main():
     navigator.followWaypoints(waypoints)
 
     cancel_sent = False
+    last_wp = -1
 
     while not navigator.isTaskComplete():
         if pause_state["requested"] and not cancel_sent:
@@ -63,6 +67,13 @@ def main():
             )
             navigator.cancelTask()
             cancel_sent = True
+
+        fb = navigator.getFeedback()
+        if fb is not None and fb.current_waypoint != last_wp:
+            last_wp = fb.current_waypoint
+            navigator.get_logger().info(
+                f"Executing waypoint {last_wp + 1}/{len(waypoints)}"
+            )
 
     result = navigator.getResult()
 
@@ -78,7 +89,8 @@ def main():
         )
 
     navigator.destroy_node()
-    rclpy.shutdown()
+    if rclpy.ok():
+        rclpy.shutdown()
 
 
 if __name__ == "__main__":
