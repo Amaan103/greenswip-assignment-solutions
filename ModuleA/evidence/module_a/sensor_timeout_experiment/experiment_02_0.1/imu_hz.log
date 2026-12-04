@@ -1,0 +1,53 @@
+WARNING: topic [/imu/data] does not appear to be published yet
+average rate: 19.998
+	min: 0.049s max: 0.051s std dev: 0.00040s window: 22
+average rate: 19.994
+	min: 0.049s max: 0.051s std dev: 0.00049s window: 42
+average rate: 19.998
+	min: 0.049s max: 0.051s std dev: 0.00047s window: 63
+average rate: 20.001
+	min: 0.049s max: 0.051s std dev: 0.00047s window: 84
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00045s window: 104
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00046s window: 124
+average rate: 19.999
+	min: 0.049s max: 0.051s std dev: 0.00047s window: 145
+average rate: 19.999
+	min: 0.049s max: 0.051s std dev: 0.00047s window: 166
+average rate: 19.999
+	min: 0.049s max: 0.051s std dev: 0.00048s window: 186
+average rate: 19.999
+	min: 0.049s max: 0.051s std dev: 0.00049s window: 207
+average rate: 19.999
+	min: 0.049s max: 0.051s std dev: 0.00050s window: 227
+average rate: 19.999
+	min: 0.049s max: 0.051s std dev: 0.00049s window: 248
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00049s window: 269
+average rate: 19.999
+	min: 0.049s max: 0.051s std dev: 0.00049s window: 289
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00049s window: 310
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00049s window: 331
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00049s window: 351
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00050s window: 372
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00051s window: 392
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00051s window: 413
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00050s window: 433
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00050s window: 454
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00050s window: 474
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00050s window: 495
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00051s window: 515
+average rate: 20.000
+	min: 0.049s max: 0.051s std dev: 0.00050s window: 536
